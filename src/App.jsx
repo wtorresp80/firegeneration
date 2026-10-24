@@ -563,7 +563,7 @@ export default function App() {
           
           <div className="flex flex-col sm:flex-row justify-center items-center gap-3 mt-8">
             <a 
-              href="https://wa.me/573204700154" 
+              href="https://wa.me/573044097579" 
               target="_blank" 
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-[1.4rem] py-[0.75rem] text-white text-[0.75rem] tracking-[0.12em] uppercase font-bold rounded-sm transition-all hover:scale-95"
