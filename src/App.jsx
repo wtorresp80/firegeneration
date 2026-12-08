@@ -249,8 +249,6 @@ export default function App() {
       
       {/* Importación de fuentes y animaciones personalizadas */}
       <style dangerouslySetInnerHTML={{__html: `
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Raleway:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
-        
         .font-cinzel-dec { font-family: 'Cinzel Decorative', serif; }
         .font-raleway { font-family: 'Raleway', sans-serif; }
         .font-playfair { font-family: 'Playfair Display', serif; }
@@ -511,6 +509,10 @@ export default function App() {
               Instagram
             </a>
           </div>
+          <p className="text-[#F5EFE0]/40 text-[0.72rem] leading-[1.6] mt-6 max-w-[460px] mx-auto">
+            Si nos escribes, usaremos tus datos solo para responderte e informarte sobre FireGeneration.{' '}
+            <button onClick={() => setShowPrivacyModal(true)} className="underline underline-offset-2 hover:text-[#FFB300] transition-colors bg-transparent border-none cursor-pointer p-0">Política de privacidad</button>
+          </p>
         </div>
       </section>
 
@@ -552,25 +554,38 @@ export default function App() {
             </button>
             
             <h2 className="font-cinzel-dec text-2xl md:text-3xl font-bold bg-clip-text text-transparent mb-6" style={{ backgroundImage: 'linear-gradient(135deg, #FFB300, #FF6B00)' }}>
-              Política de Privacidad
+              Política de Tratamiento de Datos Personales
             </h2>
             
             <div className="text-[#F5EFE0]/75 text-[0.9rem] leading-[1.8] space-y-5 font-raleway">
+              <p className="text-[#F5EFE0]/50 text-[0.8rem]">Vigente desde el 8 de diciembre de 2026. Ley 1581 de 2012 y Decreto 1074 de 2015 (República de Colombia).</p>
               <p>
-                <strong>1. Información General</strong><br />
-                En la Iglesia Wesleyana Suba (FireGeneration), respetamos y protegemos tu privacidad. Esta política explica cómo recopilamos, utilizamos y protegemos la información cuando interactúas con nuestra página web comunitaria.
+                <strong>1. Responsable</strong><br />
+                Iglesia Wesleyana Distrito Central, NIT 900.302.800-7, a través de la Iglesia Wesleyana Suba "Lugar de Provisión y Crecimiento" y su ministerio de jóvenes FireGeneration. Domicilio: Bogotá, Colombia. Dirección: Cra. 99a #135 - 06, Bogotá. Correo: fireiws@wesleyansuba.org. Teléfono y WhatsApp: +57 304 409 7579.
               </p>
               <p>
-                <strong>2. Cookies</strong><br />
-                Esta página no usa cookies de seguimiento ni herramientas de análisis, y no recopila datos personales mientras navegas. Para mostrar las tipografías se cargan fuentes desde Google Fonts.
+                <strong>2. Qué datos tratamos y para qué</strong><br />
+                Esta página no tiene formularios, no usa cookies ni herramientas de análisis o publicidad, y no conecta tu navegador con servicios de terceros: las fuentes tipográficas se sirven desde nuestro propio sitio. Si nos escribes por WhatsApp, Instagram o correo, tratamos los datos que tú nos compartas (por ejemplo, tu nombre, número de teléfono, usuario o correo y el contenido de tu mensaje) únicamente para responderte e informarte sobre las actividades del grupo de jóvenes. No vendemos ni compartimos tus datos con terceros.
               </p>
               <p>
-                <strong>3. Información que nos proporcionas</strong><br />
-                Si decides contactarnos a través de WhatsApp, Instagram o correo electrónico, la información que compartas (como tu número de teléfono o nombre) será utilizada exclusivamente para responder a tus inquietudes y brindarte información sobre el grupo de jóvenes.
+                <strong>3. Alojamiento y enlaces externos</strong><br />
+                La página está alojada en Vercel Inc., con servidores fuera de Colombia. Como cualquier servidor web, registra datos técnicos de cada visita (como la dirección IP y el tipo de navegador) por razones de seguridad y funcionamiento; nosotros no usamos esos registros para identificarte. Los botones de WhatsApp, Instagram y Google Maps son enlaces: al abrirlos sales de esta página y se aplican las políticas de privacidad de esos servicios.
               </p>
               <p>
-                <strong>4. Tus datos</strong><br />
-                No compartimos ni vendemos tu información. Si quieres que borremos tus datos de contacto o tienes alguna duda sobre su manejo, puedes escribirnos a <a href="mailto:fireiws@wesleyansuba.org" className="text-[#4DB8E8] hover:underline">fireiws@wesleyansuba.org</a>.
+                <strong>4. Datos sensibles y menores de edad</strong><br />
+                Escribirnos puede revelar tu interés o tus creencias religiosas, que la ley considera datos sensibles. No estás obligado a compartir datos sensibles y solo los usaremos para responderte. Si eres menor de 18 años, te pedimos que nos contactes con conocimiento de tu padre, madre o acudiente. No publicamos fotografías ni datos de menores de edad sin la autorización de su representante legal.
+              </p>
+              <p>
+                <strong>5. Tus derechos</strong><br />
+                Puedes conocer, actualizar y rectificar tus datos; pedir prueba de tu autorización; saber qué uso les hemos dado; revocar la autorización y pedir que los eliminemos; acceder a ellos de forma gratuita; y presentar quejas ante la Superintendencia de Industria y Comercio (SIC).
+              </p>
+              <p>
+                <strong>6. Cómo ejercerlos</strong><br />
+                El equipo de liderazgo de FireGeneration atiende las consultas y reclamos. Escríbenos a <a href="mailto:fireiws@wesleyansuba.org" className="text-[#4DB8E8] hover:underline">fireiws@wesleyansuba.org</a> indicando tu nombre, un dato de contacto y lo que solicitas. Las consultas se responden en máximo 10 días hábiles y los reclamos en máximo 15 días hábiles, prorrogables en los términos de la ley.
+              </p>
+              <p>
+                <strong>7. Conservación, visitantes de otros países y cambios</strong><br />
+                Conservamos tus datos mientras mantengamos contacto contigo o hasta que pidas su eliminación. Esta política aplica también a quienes visitan la página desde fuera de Colombia, incluida la Unión Europea, y pueden ejercer sus derechos por el mismo correo. Si cambiamos esta política, publicaremos aquí la nueva versión con su fecha.
               </p>
             </div>
             
