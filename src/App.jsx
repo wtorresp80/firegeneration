@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, ExternalLink, MapPin, Mail } from 'lucide-react';
+import { Menu, X, ExternalLink, MapPin } from 'lucide-react';
 
 // --- COMPONENTE DEL FUEGO (CANVAS OPTIMIZADO PARA MÓVILES - "SPRITES") ---
 const FireCanvas = () => {
