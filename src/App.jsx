@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, ExternalLink, Info } from 'lucide-react';
+import { Menu, X, ExternalLink, MapPin, Mail } from 'lucide-react';
 
 // --- COMPONENTE DEL FUEGO (CANVAS OPTIMIZADO PARA MÓVILES - "SPRITES") ---
 const FireCanvas = () => {
@@ -227,7 +227,6 @@ const FireCanvas = () => {
 // --- APLICACIÓN PRINCIPAL ---
 export default function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [showCookieBanner, setShowCookieBanner] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
 
   // Cerrar menú y evitar scroll cuando está abierto
@@ -239,23 +238,9 @@ export default function App() {
     }
   }, [isMobileMenuOpen, showPrivacyModal]);
 
-  // Revisar si ya aceptó las cookies
-  useEffect(() => {
-    const cookiesAccepted = localStorage.getItem('fireGenCookies');
-    if (!cookiesAccepted) {
-      setShowCookieBanner(true);
-    }
-  }, []);
-
-  const acceptCookies = () => {
-    localStorage.setItem('fireGenCookies', 'true');
-    setShowCookieBanner(false);
-  };
-
   const navLinks = [
-    { name: 'Reflexión', href: '#reflexion' },
     { name: 'Nosotros', href: '#nosotros' },
-    { name: 'Actividades', href: '#actividades' },
+    { name: 'Sábados', href: '#sabados' },
     { name: 'Contacto', href: '#contacto' },
   ];
 
@@ -346,7 +331,6 @@ export default function App() {
         {/* Pie de página del menú móvil (Políticas) */}
         <div className="pb-8 pt-4 flex flex-col items-center gap-4 text-[#F5EFE0]/40 text-[0.7rem] uppercase tracking-widest border-t border-white/5 mx-6">
           <button onClick={() => setShowPrivacyModal(true)} className="hover:text-[#FFB300] transition-colors uppercase tracking-widest bg-transparent border-none">Política de privacidad</button>
-          <button onClick={() => setShowPrivacyModal(true)} className="hover:text-[#FFB300] transition-colors uppercase tracking-widest bg-transparent border-none">Cookies</button>
         </div>
       </div>
 
@@ -375,14 +359,14 @@ export default function App() {
           </p>
           
           <p className="text-[clamp(0.8rem,2.5vw,0.9rem)] text-[#B09070] max-w-[400px] mx-auto mb-10 leading-[1.7] italic px-2">
-            "No dejes que nadie te menosprecie por ser joven, sino sé un ejemplo para los creyentes en palabra, conducta, amor, fe y pureza."
+            "Ninguno tenga en poco tu juventud, sino sé ejemplo de los creyentes en palabra, conducta, amor, espíritu, fe y pureza."
             <cite className="block mt-2 text-[#FFB300] not-italic text-[0.78rem] font-semibold">
-              — 1 Timoteo 4:12
+              — 1 Timoteo 4:12 (RVR1960)
             </cite>
           </p>
           
-          <a href="#reflexion" className="inline-block px-8 py-[0.85rem] text-white font-bold text-[0.8rem] tracking-[0.12em] uppercase rounded-sm shadow-[0_4px_20px_rgba(204,34,0,0.5)] transition-transform hover:scale-95 active:scale-95" style={{ background: 'linear-gradient(135deg, #FF6B00, #CC2200)' }}>
-            Reflexión de la semana
+          <a href="#sabados" className="inline-block px-8 py-[0.85rem] text-white font-bold text-[0.8rem] tracking-[0.12em] uppercase rounded-sm shadow-[0_4px_20px_rgba(204,34,0,0.5)] transition-transform hover:scale-95 active:scale-95" style={{ background: 'linear-gradient(135deg, #FF6B00, #CC2200)' }}>
+            Te esperamos el sábado
           </a>
         </div>
 
@@ -395,39 +379,6 @@ export default function App() {
           <span className="text-[0.62rem] tracking-[0.15em] uppercase text-[#4DB8E8] font-semibold whitespace-nowrap">
             Iglesia Wesleyana Suba
           </span>
-        </div>
-      </section>
-
-      {/* --- REFLEXIÓN SEMANAL --- */}
-      <section id="reflexion" className="relative px-6 py-20 border-y border-[#FF6B00]/15" style={{ background: 'linear-gradient(135deg, #150F07, #1A0D00)' }}>
-        <div className="max-w-[900px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center">
-          <div>
-            <p className="text-[0.65rem] tracking-[0.3em] uppercase text-[#FF6B00] font-bold mb-3">Semana a semana</p>
-            <h2 className="font-cinzel-dec text-[clamp(1.5rem,5vw,2.6rem)] font-bold mb-5 leading-[1.2] bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(135deg, #FFB300, #FF6B00)' }}>
-              Reflexión<br />Semanal
-            </h2>
-            <div className="w-[50px] h-[2px] mb-5" style={{ background: 'linear-gradient(90deg, #FF6B00, #FFB300)' }}></div>
-            <p className="text-[#F5EFE0]/65 leading-[1.85] text-[0.93rem]">
-              Cada semana compartimos una palabra que enciende nuestra fe y nos recuerda que somos parte de algo más grande. No estás solo en este camino — somos una generación que arde con propósito.
-            </p>
-          </div>
-
-          <div className="bg-white/5 border border-[#FFB300]/20 rounded-sm p-6 md:p-8 relative overflow-hidden">
-            <span className="absolute -top-2 left-4 font-playfair text-[7rem] leading-none text-[#FFB300] opacity-5 pointer-events-none">“</span>
-            
-            <p className="text-[0.65rem] tracking-[0.25em] uppercase text-[#FFB300] font-bold mb-2">Reflexión de la semana</p>
-            <h3 className="font-playfair text-[1.3rem] italic text-[#F5EFE0] mb-[1.1rem] leading-[1.3]">"El fuego que no se apaga"</h3>
-            <p className="text-[#F5EFE0]/75 leading-[1.85] text-[0.92rem] mb-4">
-              Dios no nos llamó a una fe tibia. Nos llamó a arder con Su presencia, a ser luz en medio de la oscuridad. Esta semana, recuerda que el mismo Espíritu que levantó a Cristo de los muertos vive en ti.
-            </p>
-            <p className="text-[#F5EFE0]/75 leading-[1.85] text-[0.92rem] mb-4">
-              Cuando sientas que el fuego disminuye, vuelve a Sus pies. La adoración, la Palabra y la comunidad son el combustible que mantiene la llama viva. Somos <em className="text-[#FFB300] not-italic font-semibold">FireGeneration</em> — una generación que no teme brillar.
-            </p>
-            <blockquote className="border-l-2 border-[#FF6B00] pl-4 italic text-[#FFB300] text-[0.88rem] leading-[1.7] mt-4">
-              "Porque Dios no nos ha dado un espíritu de cobardía, sino de poder, de amor y de dominio propio."
-              <cite className="block mt-[0.4rem] not-italic font-bold text-[0.72rem] text-[#FF6B00] tracking-[0.1em]">— 2 Timoteo 1:7</cite>
-            </blockquote>
-          </div>
         </div>
       </section>
 
@@ -455,7 +406,7 @@ export default function App() {
           <div className="bg-white/5 border border-[#FF6B00]/10 rounded-sm p-[1.5rem_1.2rem] transition-all duration-300 hover:border-[#FFB300]/40 hover:-translate-y-1">
             <span className="text-[1.8rem] mb-[0.8rem] block">🤝</span>
             <p className="font-cinzel-dec text-[0.82rem] font-bold mb-[0.6rem] bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(135deg, #FFB300, #FF6B00)' }}>Comunidad</p>
-            <p className="text-[0.83rem] text-[#F5EFE0]/60 leading-[1.65]">Nadie camina solo. Somos familia que se sostiene, que celebra y que crece junto.</p>
+            <p className="text-[0.83rem] text-[#F5EFE0]/60 leading-[1.65]">Nadie camina solo. Somos familia que se sostiene, que celebra y que crece unida.</p>
           </div>
           <div className="bg-white/5 border border-[#FF6B00]/10 rounded-sm p-[1.5rem_1.2rem] transition-all duration-300 hover:border-[#FFB300]/40 hover:-translate-y-1">
             <span className="text-[1.8rem] mb-[0.8rem] block">📖</span>
@@ -466,77 +417,57 @@ export default function App() {
             <span className="text-[1.8rem] mb-[0.8rem] block">🌍</span>
             <p className="font-cinzel-dec text-[0.82rem] font-bold mb-[0.6rem] bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(135deg, #FFB300, #FF6B00)' }}>Misión</p>
             <p className="text-[0.83rem] text-[#F5EFE0]/60 leading-[1.65]">Fuimos llamados a ser sal y luz. Transformamos nuestros barrios, ciudades y naciones.</p>
+            <p className="text-[0.7rem] text-[#FF6B00] font-semibold tracking-[0.08em] mt-2">Mateo 5:13-14</p>
           </div>
         </div>
       </section>
 
-      {/* --- ACTIVIDADES --- */}
-      <section id="actividades" className="relative px-6 py-20 bg-[#150F07] border-t border-[#FF6B00]/10">
-        <div className="max-w-[860px] mx-auto">
-          <p className="text-[0.65rem] tracking-[0.3em] uppercase text-[#FF6B00] font-bold mb-3">Calendario</p>
+      {/* --- SÁBADOS: REUNIÓN DE JÓVENES --- */}
+      <section id="sabados" className="relative px-6 py-20 border-y border-[#FF6B00]/15" style={{ background: 'linear-gradient(135deg, #150F07, #1A0D00)' }}>
+        <div className="max-w-[960px] mx-auto">
+          <p className="text-[0.65rem] tracking-[0.3em] uppercase text-[#FF6B00] font-bold mb-3">Reunión de jóvenes</p>
           <h2 className="font-cinzel-dec text-[clamp(1.5rem,5vw,2.6rem)] font-bold mb-5 leading-[1.2] bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(135deg, #FFB300, #FF6B00)' }}>
-            Actividades
+            Te esperamos<br />el sábado
           </h2>
-          <div className="w-[50px] h-[2px] mb-8" style={{ background: 'linear-gradient(90deg, #FF6B00, #FFB300)' }}></div>
-          
-          <div className="mt-8 flex flex-col">
-            
-            {/* Actividad 1 */}
-            <div className="grid grid-cols-[72px_1fr] gap-[1.2rem] py-[1.25rem] border-b border-[#FF6B00]/10 items-start">
-              <div className="text-center bg-[#FF6B00]/10 border border-[#FF6B00]/20 rounded-sm p-[0.6rem_0.4rem]">
-                <span className="block text-[0.6rem] tracking-[0.18em] uppercase text-[#FFB300] font-bold">Sáb</span>
-                <span className="font-cinzel-dec text-[1.5rem] leading-[1.1] text-[#FF6B00]">Cada<br />sem</span>
-              </div>
-              <div>
-                <p className="font-cinzel-dec text-[0.92rem] mb-[0.35rem] bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(90deg, #FFB300, #FF6B00)' }}>Reunión de jóvenes</p>
-                <p className="text-[0.84rem] text-[#F5EFE0]/60 leading-[1.6]">
-                  Nuestro encuentro semanal — adoración, Palabra y comunidad. El lugar donde el fuego se renueva. <span className="text-[#FFB300]">5:00 pm</span>
-                </p>
-              </div>
+          <div className="w-[50px] h-[2px] mb-10" style={{ background: 'linear-gradient(90deg, #FF6B00, #FFB300)' }}></div>
+
+          <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8 md:gap-12 items-start">
+            {/* Tarjeta de horario */}
+            <div className="text-center bg-[#FF6B00]/10 border border-[#FF6B00]/30 rounded-sm p-8 shadow-[0_0_40px_rgba(255,107,0,0.12)]">
+              <span className="block text-[0.7rem] tracking-[0.3em] uppercase text-[#FFB300] font-bold mb-2">Todos los</span>
+              <span className="block font-cinzel-dec text-[2.4rem] leading-[1.1] font-black bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(160deg, #FFE066, #FFB300 40%, #FF6B00)' }}>Sábados</span>
+              <span className="block font-cinzel-dec text-[1.8rem] text-[#FF6B00] mt-1 mb-5">5:00 pm</span>
+              <a href="https://maps.google.com/?q=Cra.+99a+%23135-06,+Bogotá" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#B09070] text-[0.8rem] leading-[1.6] underline underline-offset-[3px] hover:text-[#FFB300] transition-colors">
+                <MapPin size={14} className="shrink-0" /> Cra. 99a #135 - 06, Bogotá
+              </a>
             </div>
 
-            {/* Actividad 2 */}
-            <div className="grid grid-cols-[72px_1fr] gap-[1.2rem] py-[1.25rem] border-b border-[#FF6B00]/10 items-start">
-              <div className="text-center bg-[#FF6B00]/10 border border-[#FF6B00]/20 rounded-sm p-[0.6rem_0.4rem]">
-                <span className="block text-[0.6rem] tracking-[0.18em] uppercase text-[#FFB300] font-bold">Dom</span>
-                <span className="font-cinzel-dec text-[1.5rem] leading-[1.1] text-[#FF6B00]">Cada<br />sem</span>
+            {/* Qué pasa en la reunión */}
+            <div>
+              <p className="text-[#F5EFE0]/75 leading-[1.85] text-[0.95rem] mb-6">
+                Cada sábado nos encontramos para adorar a Dios, abrir Su Palabra y compartir como familia. Si es tu primera vez, llega tranquilo: no necesitas conocer a nadie.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[
+                  { n: '01', t: 'Alabanza', d: 'Adoramos juntos con todo el corazón.' },
+                  { n: '02', t: 'Reflexión', d: 'Una palabra para encender la fe.' },
+                  { n: '03', t: 'Dinámica', d: 'Un tiempo para conocernos y compartir.' },
+                  { n: '04', t: 'Enseñanza', d: 'Profundizamos en la Biblia y la aplicamos a la vida.' },
+                ].map((m) => (
+                  <div key={m.n} className="flex gap-4 items-start bg-white/5 border border-[#FF6B00]/10 rounded-sm p-4">
+                    <span className="font-cinzel-dec text-[1.2rem] text-[#FF6B00] leading-none mt-[2px]">{m.n}</span>
+                    <div>
+                      <p className="font-cinzel-dec text-[0.88rem] font-bold mb-1 text-[#FFB300]">{m.t}</p>
+                      <p className="text-[0.82rem] text-[#F5EFE0]/60 leading-[1.55]">{m.d}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div>
-                <p className="font-cinzel-dec text-[0.92rem] mb-[0.35rem] bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(90deg, #FFB300, #FF6B00)' }}>Culto dominical</p>
-                <p className="text-[0.84rem] text-[#F5EFE0]/60 leading-[1.6]">
-                  Acompáñanos en el culto principal de la Iglesia Wesleyana Suba. <span className="text-[#FFB300]">7:00 am</span> y <span className="text-[#FFB300]">10:30 am</span>
-                </p>
-              </div>
+              <p className="text-[#B09070] text-[0.8rem] mt-6">
+                ¿Buscas los horarios de los cultos y demás reuniones de la iglesia? Encuéntralos en{' '}
+                <a href="https://wesleyansuba.org" target="_blank" rel="noopener noreferrer" className="text-[#4DB8E8] font-semibold hover:text-[#FFB300] transition-colors">wesleyansuba.org</a>.
+              </p>
             </div>
-
-            {/* Actividad 3 */}
-            <div className="grid grid-cols-[72px_1fr] gap-[1.2rem] py-[1.25rem] border-b border-[#FF6B00]/10 items-start">
-              <div className="text-center bg-[#FF6B00]/10 border border-[#FF6B00]/20 rounded-sm p-[0.6rem_0.4rem]">
-                <span className="block text-[0.6rem] tracking-[0.18em] uppercase text-[#FFB300] font-bold">Mar</span>
-                <span className="font-cinzel-dec text-[1.5rem] leading-[1.1] text-[#FF6B00]">Cada<br />sem</span>
-              </div>
-              <div>
-                <p className="font-cinzel-dec text-[0.92rem] mb-[0.35rem] bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(90deg, #FFB300, #FF6B00)' }}>Noche de alabanza</p>
-                <p className="text-[0.84rem] text-[#F5EFE0]/60 leading-[1.6]">
-                  Una noche especial de adoración y fuego. Invita a tus amigos. <span className="text-[#FFB300]">6:30 pm</span>
-                </p>
-              </div>
-            </div>
-
-            {/* Actividad 4 */}
-            <div className="grid grid-cols-[72px_1fr] gap-[1.2rem] py-[1.25rem] border-b border-[#FF6B00]/10 items-start">
-              <div className="text-center bg-[#FF6B00]/10 border border-[#FF6B00]/20 rounded-sm p-[0.6rem_0.4rem]">
-                <span className="block text-[0.6rem] tracking-[0.18em] uppercase text-[#FFB300] font-bold">Jue</span>
-                <span className="font-cinzel-dec text-[1.5rem] leading-[1.1] text-[#FF6B00]">Cada<br />sem</span>
-              </div>
-              <div>
-                <p className="font-cinzel-dec text-[0.92rem] mb-[0.35rem] bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(90deg, #FFB300, #FF6B00)' }}>Noche de oración</p>
-                <p className="text-[0.84rem] text-[#F5EFE0]/60 leading-[1.6]">
-                  Un tiempo dedicado a la intercesión y la comunión espiritual. <span className="text-[#FFB300]">6:30 pm</span>
-                </p>
-              </div>
-            </div>
-
           </div>
         </div>
       </section>
@@ -551,14 +482,14 @@ export default function App() {
           <div className="w-[50px] h-[2px] mx-auto my-[1.25rem]" style={{ background: 'linear-gradient(90deg, #FF6B00, #FFB300)' }}></div>
           
           <p className="text-[#F5EFE0]/65 leading-[1.85] text-[0.93rem] max-w-[480px] mx-auto mb-6">
-            Si eres joven y quieres ser parte de una comunidad que te desafíe a crecer, te esperamos. Escríbenos o visítanos el próximo sábado.
+            Si eres joven y quieres ser parte de una comunidad que te desafíe a crecer, te esperamos. Escríbenos o visítanos el próximo sábado a las 5:00 pm.
           </p>
           
           <p className="text-[#B09070] text-[0.83rem] mb-2">
             📍 <a href="https://maps.google.com/?q=Cra.+99a+%23135-06,+Bogotá" target="_blank" rel="noopener noreferrer" className="text-[#B09070] underline underline-offset-[3px] hover:text-[#FFB300] transition-colors">Cra. 99a #135 - 06, Bogotá — Iglesia Wesleyana Suba</a>
           </p>
           <p className="text-[#B09070] text-[0.83rem] mb-8">
-            ✉️ fireiws@wesleyansuba.org
+            ✉️ <a href="mailto:fireiws@wesleyansuba.org" className="text-[#B09070] underline underline-offset-[3px] hover:text-[#FFB300] transition-colors">fireiws@wesleyansuba.org</a>
           </p>
           
           <div className="flex flex-col sm:flex-row justify-center items-center gap-3 mt-8">
@@ -605,40 +536,9 @@ export default function App() {
           <div className="hidden md:flex text-[#F5EFE0]/20">|</div>
           <div className="flex items-center gap-4">
             <button onClick={() => setShowPrivacyModal(true)} className="hover:text-[#FFB300] transition-colors underline underline-offset-2 bg-transparent border-none cursor-pointer">Política de privacidad</button>
-            <button onClick={() => setShowPrivacyModal(true)} className="hover:text-[#FFB300] transition-colors underline underline-offset-2 bg-transparent border-none cursor-pointer">Cookies</button>
           </div>
         </div>
       </footer>
-
-      {/* --- COOKIE BANNER --- */}
-      {showCookieBanner && (
-        <div className="fixed bottom-0 left-0 right-0 z-[400] bg-[#050403] border-t border-[#FF6B00]/20 p-4 md:p-6 shadow-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div className="flex gap-4 items-start max-w-5xl">
-            <Info className="text-[#FFB300] shrink-0 mt-1" size={24} />
-            <div>
-              <h4 className="text-[#FFB300] font-bold text-[0.95rem] mb-2">Aviso de Privacidad y Cookies</h4>
-              <p className="text-[#F5EFE0]/70 text-[0.85rem] leading-relaxed">
-                Utilizamos cookies y tecnologías similares para mejorar tu experiencia en nuestra web comunitaria, analizar nuestro tráfico de forma anónima y compartir información relevante sobre nuestras actividades en la Iglesia Wesleyana Suba. Al continuar navegando, aceptas nuestro uso de cookies de acuerdo con nuestros principios y políticas.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4 shrink-0 w-full lg:w-auto justify-end">
-            <button 
-              onClick={() => setShowPrivacyModal(true)} 
-              className="px-5 py-[0.6rem] border border-[#F5EFE0]/20 text-[#F5EFE0]/80 text-[0.75rem] tracking-wider uppercase font-bold rounded-sm hover:bg-white/5 hover:border-[#F5EFE0]/50 transition-all bg-transparent"
-            >
-              Política
-            </button>
-            <button 
-              onClick={acceptCookies} 
-              className="px-8 py-[0.6rem] text-white text-[0.75rem] tracking-wider uppercase font-bold rounded-sm shadow-lg hover:scale-95 transition-transform border-none cursor-pointer" 
-              style={{ background: 'linear-gradient(135deg, #FF6B00, #CC2200)' }}
-            >
-              Aceptar
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* --- MODAL DE POLÍTICA DE PRIVACIDAD --- */}
       {showPrivacyModal && (
@@ -652,7 +552,7 @@ export default function App() {
             </button>
             
             <h2 className="font-cinzel-dec text-2xl md:text-3xl font-bold bg-clip-text text-transparent mb-6" style={{ backgroundImage: 'linear-gradient(135deg, #FFB300, #FF6B00)' }}>
-              Política de Privacidad y Uso de Cookies
+              Política de Privacidad
             </h2>
             
             <div className="text-[#F5EFE0]/75 text-[0.9rem] leading-[1.8] space-y-5 font-raleway">
@@ -661,16 +561,16 @@ export default function App() {
                 En la Iglesia Wesleyana Suba (FireGeneration), respetamos y protegemos tu privacidad. Esta política explica cómo recopilamos, utilizamos y protegemos la información cuando interactúas con nuestra página web comunitaria.
               </p>
               <p>
-                <strong>2. Uso de Cookies</strong><br />
-                Utilizamos cookies de rendimiento y análisis (por ejemplo, Google Analytics) de forma estrictamente anónima para entender cómo los usuarios navegan en nuestra página. Esto nos ayuda a mejorar el diseño y mostrar contenido relevante sobre nuestras actividades, horarios y eventos. No utilizamos cookies para rastrearte en otros sitios web ni vendemos tu información.
+                <strong>2. Cookies</strong><br />
+                Esta página no usa cookies de seguimiento ni herramientas de análisis, y no recopila datos personales mientras navegas. Para mostrar las tipografías se cargan fuentes desde Google Fonts.
               </p>
               <p>
                 <strong>3. Información que nos proporcionas</strong><br />
                 Si decides contactarnos a través de WhatsApp, Instagram o correo electrónico, la información que compartas (como tu número de teléfono o nombre) será utilizada exclusivamente para responder a tus inquietudes y brindarte información sobre el grupo de jóvenes.
               </p>
               <p>
-                <strong>4. Aceptación</strong><br />
-                Al continuar utilizando esta página web, aceptas el uso de cookies y estas políticas de privacidad tal como se describen aquí. Si tienes alguna duda sobre el manejo de tu información, puedes escribirnos a <a href="mailto:fireiws@wesleyansuba.org" className="text-[#4DB8E8] hover:underline">fireiws@wesleyansuba.org</a>.
+                <strong>4. Tus datos</strong><br />
+                No compartimos ni vendemos tu información. Si quieres que borremos tus datos de contacto o tienes alguna duda sobre su manejo, puedes escribirnos a <a href="mailto:fireiws@wesleyansuba.org" className="text-[#4DB8E8] hover:underline">fireiws@wesleyansuba.org</a>.
               </p>
             </div>
             
